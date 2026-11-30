@@ -35,7 +35,6 @@
   --marca-texto: #ffffff;
   --acento: #b8672e;
   --acento-suave: #f7e8dc;
-  /* Símbolo da OASE: vinho da OASE sobre um "azulejo" claro (igual nos dois temas, como ícone de aplicativo) */
   /* Cores das linhas dos gráficos (validadas pela skill dataviz: contraste, daltonismo e brilho; 1 = principal, 2 = segunda série) */
   --graf-1: #00846d;
   --graf-2: #c2561a;
@@ -352,12 +351,12 @@ legend svg.ic { width: 16px; height: 16px; color: var(--marca); }
   background: var(--fundo-2); border-right: 1px solid var(--borda);
 }
 .marca-app { display: grid; place-items: center; gap: 4px; margin-bottom: 14px; color: var(--marca); text-decoration: none !important; }
-/* Logo do menu lateral: só o desenho (logo-casa.svg, cores da própria logo: laranja e verde) direto sobre o menu;
-   o nome "OASE" fica escrito embaixo, em texto. Laranja e verde aparecem bem tanto no tema claro quanto no escuro. */
+/* Logo do menu lateral: o desenho do Morada (SVG no app.js, cores --marca e --acento, que o modo escuro clareia)
+   com o nome escrito embaixo, em texto. */
 .selo-png { display: grid; place-items: center; }
 .selo-png img { display: block; width: 52px; height: auto; }
-.logo-oase { display: block; }
-.marca-app b { font: 750 13px/1 var(--f-titulo); letter-spacing: 0.12em; color: var(--texto); }
+.logo-app { display: block; }
+.marca-app b { font: 750 13px/1 var(--f-titulo); letter-spacing: 0.02em; color: var(--texto); }
 /* Com muitos grupos o trilho rola por dentro; o tema e a conta (embaixo) ficam sempre visíveis */
 .trilho nav { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 0 10px; flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 .trilho nav::-webkit-scrollbar { display: none; }
@@ -605,8 +604,8 @@ table.tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
 .entrada-arte::after { width: 90vmin; height: 90vmin; left: -30vmin; bottom: -46vmin; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 0 0 9vmin rgba(255, 255, 255, 0.035), 0 0 0 18vmin rgba(255, 255, 255, 0.025); }
 .entrada-arte .selo-grande { position: relative; display: flex; align-items: center; gap: 14px; }
 .entrada-arte .selo-grande .selo { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: var(--selo-fundo); box-shadow: var(--sombra-2); }
-.entrada-arte .selo-grande img { width: 48px; height: auto; }
-.entrada-arte .selo-grande b { font: 750 20px/1 var(--f-titulo); letter-spacing: 0.14em; }
+.entrada-arte .selo-grande img, .entrada-arte .selo-grande svg { width: 46px; height: auto; }
+.entrada-arte .selo-grande b { font: 750 22px/1 var(--f-titulo); letter-spacing: 0.01em; }
 .entrada-arte .selo-grande small { display: block; margin-top: 4px; font-size: 13px; opacity: 0.8; letter-spacing: 0.02em; }
 .entrada-arte h1 { position: relative; color: inherit; font-size: clamp(2.2rem, 1.4rem + 3vw, 3.8rem); line-height: 1.02; letter-spacing: -0.04em; max-width: 12ch; }
 .entrada-arte p { position: relative; max-width: 40ch; margin-top: 16px; font-size: 16px; opacity: 0.86; line-height: 1.55; }
@@ -1025,7 +1024,12 @@ button.cel-escala:active { transform: scale(0.9); }
 .recibo .assinatura { margin-top: 60px; text-align: center; }
 .recibo .assinatura span { display: inline-block; min-width: 320px; border-top: 1px solid var(--texto); padding-top: 6px; }
 .recibo .selo-recibo { display: flex; align-items: center; gap: 12px; }
-.recibo .selo-recibo img { width: 64px; height: auto; }
+.recibo .selo-recibo img, .recibo .selo-recibo svg { width: 64px; height: auto; }
+/* Configurações › Logo da instituição: prévia da logo num quadro claro (como sai no papel) */
+.logo-config { display: flex; align-items: center; gap: 14px; }
+.logo-previa { display: grid; place-items: center; flex: none; width: 84px; height: 84px; padding: 10px; border-radius: 14px; background: var(--selo-fundo); border: 1px solid var(--borda); }
+.logo-previa img, .logo-previa svg { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.logo-previa svg { width: 100%; }
 @media print { .recibo { border: 0 !important; padding: 0; } }
 
 /* ───────────── configurações ───────────── */
@@ -1125,7 +1129,7 @@ button.cel-escala:active { transform: scale(0.9); }
 .doc-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; padding-bottom: 2.6mm; border-bottom: 1.4pt solid var(--doc-linha-forte); }
 .doc-timbre { display: flex; align-items: center; gap: 3mm; }
 .doc-timbre { gap: 3.5mm; }
-/* Logo da OASE (casa com a árvore e o casal) ao lado do nome e do CNPJ; as cores vêm do próprio SVG */
+/* Logo da instituição (enviada em Configurações; sem ela, a do Morada) ao lado do nome e do CNPJ */
 .doc-logo { display: block; flex: none; width: 19mm; }
 .doc-logo svg, .doc-logo img { display: block; width: 100%; height: auto; }
 .doc-timbre .doc-cnpj { margin-top: 0.8mm; font-size: 7.6pt; font-weight: 600; letter-spacing: 0.03em; text-transform: none; color: var(--doc-texto-2); font-variant-numeric: tabular-nums; }

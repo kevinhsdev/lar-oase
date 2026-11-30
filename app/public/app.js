@@ -1,15 +1,15 @@
-// OASE - Lar — o "casco" do sistema: utilitários, conversa com o servidor, janelas, avisos, menu, entrada e Início.
+// Morada — o "casco" do sistema: utilitários, conversa com o servidor, janelas, avisos, menu, entrada e Início.
 // Sem bibliotecas externas: funciona sem internet. Todos os scripts dividem o mesmo escopo global
 // (nunca repita o nome de uma const/function em outro arquivo).
 'use strict';
 
 // Precisa ser igual ao VERSAO de app/lib/versao.js. Se o navegador carregar telas novas
 // enquanto a janela preta ainda roda o servidor antigo, o app avisa em vez de dar erro feio.
-const VERSAO = '0.18.2';
-// Nome do sistema ("OASE - Lar", pedido do Kevin em 30/09/2026). Para trocar: aqui, no <title> do index.html e no title do "Iniciar Sistema.bat".
-const NOME_APP = 'OASE';
-const SUBTITULO_APP = 'Lar';
-const DESCRICAO_APP = 'Ordem Auxiliadora de Senhoras Evangélicas';
+const VERSAO = '0.19.0';
+// Nome do sistema (era "OASE - Lar"; virou "Morada" ao abrir o código, 30/11/2026). Para trocar: aqui, no <title> do index.html
+// e no title do "Iniciar Sistema.bat". O nome e a logo DA INSTITUIÇÃO não ficam no código: vêm de Configurações › Geral.
+const NOME_APP = 'Morada';
+const SUBTITULO_APP = 'Lar de idosos'; // também é o nome usado quando a instituição ainda não preencheu o dela
 
 // ───────────── utilitários ─────────────
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -500,9 +500,15 @@ const ICONES = {
   camera: '<path d="M14.5 4h-5L7.5 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.5z"/><circle cx="12" cy="13" r="3.5"/>',
 };
 const icone = (nome, classe = 'ic') => `<svg class="${classe}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
-// Logo da OASE (casa laranja com a árvore e o casal na mão — logo nova, 06/10/2026), só o desenho, sem o nome.
-// SVG gerado por ferramentas/vetorizar-logo.mjs a partir de "Logo em alta.png". As cores são as da própria logo.
-const MARCA_LOGO = '<img class="logo-oase" src="logo-casa.svg" alt="" width="56" height="49">';
+// Logo do Morada (portas em arco, uma dentro da outra). Desenhada direto aqui para usar as cores do :root
+// (--marca e --acento): no modo escuro ela clareia junto com o resto. O mesmo desenho está em logo.svg e icone.svg.
+const MARCA_LOGO = '<svg class="logo-app" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><g fill="none" stroke-width="6" stroke-linecap="round">'
+  + '<path d="M8 56V32a24 24 0 0 1 48 0v24" stroke="var(--marca)"/><path d="M19 56V33a13 13 0 0 1 26 0v23" stroke="var(--acento)"/>'
+  + '<path d="M30 56V36a2 2 0 0 1 4 0v20" stroke="var(--marca)"/></g></svg>';
+// Logo no cabeçalho dos documentos e do recibo: a da instituição (se ela enviou em Configurações) ou, sem ela, a do Morada.
+// O ?v= muda a cada logo nova, então o navegador só baixa de novo quando ela for trocada.
+const logoInstituicao = () => (EU && EU.config && EU.config.logo_instituicao_em
+  ? `<img src="/api/logo-instituicao?v=${encodeURIComponent(EU.config.logo_instituicao_em)}" alt="">` : MARCA_LOGO);
 
 function vazio(nomeIcone, titulo2, texto, acaoHtml = '') {
   return `<div class="vazio"><span class="ic-caixa">${icone(nomeIcone)}</span><h3>${esc(titulo2)}</h3><p>${texto}</p>${acaoHtml ? `<div class="acoes">${acaoHtml}</div>` : ''}</div>`;
@@ -512,7 +518,7 @@ function vazio(nomeIcone, titulo2, texto, acaoHtml = '') {
 const ARTE_ENTRADA = () => `<section class="entrada-arte" aria-hidden="true">
   <div class="selo-grande"><span class="selo">${MARCA_LOGO}</span><div><b>${esc(NOME_APP)}</b><small>${esc(SUBTITULO_APP)}</small></div></div>
   <div><h1>Cuidado que fica registrado.</h1><p>A ficha de cada residente, os familiares e o dia a dia do lar num lugar só — sem papel perdido e sem precisar de internet.</p></div>
-  <div class="rodape-arte">${esc(DESCRICAO_APP)} · versão ${esc(VERSAO)}</div></section>`;
+  <div class="rodape-arte">Sistema de gestão para lares de idosos · versão ${esc(VERSAO)}</div></section>`;
 
 function botaoVerSenha(raiz) {
   for (const b of $$('[data-ver-senha]', raiz)) {
@@ -850,7 +856,7 @@ function avisarVersao() {
 
 // ───────────── início ─────────────
 async function iniciar() {
-  try { EU = await api('GET', '/api/eu'); } catch (e) {
+  try { EU = await api('GET', '/api/eu'); logoParaDoc(); } catch (e) {
     if (!EU && e.status !== 401 && !$('#formEntrada')) $('#app').innerHTML = `<div class="conteudo">${vazio('alerta', 'Não consegui falar com o sistema', esc(e.message))}</div>`;
     return;
   }

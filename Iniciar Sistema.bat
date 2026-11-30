@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title OASE - Lar
+title Morada
 cd /d "%~dp0"
 if not exist "%~dp0node\node.exe" (
   powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0ferramentas\instalar-node.ps1"

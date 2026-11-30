@@ -29,7 +29,7 @@ function cifrar(dados, senha) {
 }
 
 function decifrar(buf, senha) {
-  if (!buf.subarray(0, MARCA.length).equals(MARCA)) throw new Error('Este arquivo não é um backup cifrado do sistema OASE - Lar.');
+  if (!buf.subarray(0, MARCA.length).equals(MARCA)) throw new Error('Este arquivo não é um backup cifrado do sistema Morada.');
   const sal = buf.subarray(6, 22), iv = buf.subarray(22, 34), tag = buf.subarray(34, 50), corpo = buf.subarray(50);
   const chave = crypto.scryptSync(senha, sal, 32);
   const d = crypto.createDecipheriv('aes-256-gcm', chave, iv);

@@ -70,8 +70,8 @@ The idea here is the opposite: **a complete system that is simple to install and
 ### Install and use
 
 ```bash
-git clone https://github.com/kevinhsdev/lar-oase.git
-cd lar-oase
+git clone https://github.com/kevinhsdev/morada.git
+cd morada
 ```
 
 1. Double-click **`Iniciar Sistema.bat`**. A black window opens (this is the server running, do not close it while using the system) and the browser opens at `http://localhost:3001`.
@@ -108,7 +108,7 @@ The system is plain Node.js and should run anywhere with Node.js 22 or newer (`c
 ## Architecture
 
 ```
-lar-oase/
+morada/
 ├── Iniciar Sistema.bat        # starts the server (downloads portable Node.js on first run)
 ├── LEIA-ME.txt                # quick guide for end users (Portuguese)
 ├── app/
@@ -149,7 +149,7 @@ node ferramentas/imprimir-telas.mjs
 - [ ] Data export in open formats (CSV)
 - [ ] Translated interface and end-user docs
 
-Ideas and suggestions are welcome in the [issues](https://github.com/kevinhsdev/lar-oase/issues).
+Ideas and suggestions are welcome in the [issues](https://github.com/kevinhsdev/morada/issues).
 
 ## Contributing
 

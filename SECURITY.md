@@ -5,7 +5,7 @@ Morada stores health data about elderly residents, so security reports are taken
 ## Reporting a vulnerability
 
 **Please report vulnerabilities privately**, using GitHub's
-[private vulnerability reporting](https://github.com/kevinhsdev/lar-oase/security/advisories/new)
+[private vulnerability reporting](https://github.com/kevinhsdev/morada/security/advisories/new)
 (the **Security** tab › **Report a vulnerability**). Do not open a public issue or PR for it.
 
 Include what you found, the steps to reproduce it and the affected version (shown in the app and in `app/lib/versao.js`). You should get a first reply within a few days.

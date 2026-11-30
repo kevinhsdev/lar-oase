@@ -368,7 +368,7 @@ escondido). Usa banco temporário e porta 3998, testa as regras da API (senha, C
 edição, demonstração, cópia), abre todas as telas (computador, celular 390 px e modo escuro), faz as interações principais
 (cadastrar, familiar, situação, ajuda, busca, bloqueio) e tira fotos em `ferramentas\prints`. **0.18.2: 289 ok, 0 falhas.**
 
-**GitHub:** repositório **privado** `https://github.com/kevinhsdev/lar-oase` (criado em 30/09/2026, ramo `main`, primeiro envio = 0.6.0).
+**GitHub:** repositório **público** `https://github.com/kevinhsdev/morada` (criado em 30/09/2026 como `lar-oase`, privado; virou público com licença MIT e foi renomeado para `morada` em 30/11/2026 — o endereço antigo redireciona). Ramo `main`, primeiro envio = 0.6.0.
 O botão Configurações › Atualizações busca as versões novas dele. Para mandar uma entrega nova (só quando o Kevin pedir):
 `git status` (**conferir**: não pode aparecer `dados/`, `.db`, planilhas, fotos), `git add -A`, `git commit` (mensagem em português) e `git push`.
 O `.gitattributes` garante CRLF no `.bat`/`.ps1`. Não há GitHub CLI (`gh`) no PC do Kevin: o repositório foi criado pela API do

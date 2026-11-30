@@ -68,8 +68,8 @@ A proposta aqui é o oposto: **um sistema completo, simples de instalar e de man
 ### Instalação e uso
 
 ```bash
-git clone https://github.com/kevinhsdev/lar-oase.git
-cd lar-oase
+git clone https://github.com/kevinhsdev/morada.git
+cd morada
 ```
 
 1. Dê dois cliques em **`Iniciar Sistema.bat`**. Uma janela preta abre (é o servidor funcionando, não a feche enquanto usa) e o navegador abre em `http://localhost:3001`.
@@ -106,7 +106,7 @@ O sistema é Node.js puro e deve rodar em qualquer sistema com Node.js 22 ou mai
 ## Arquitetura
 
 ```
-lar-oase/
+morada/
 ├── Iniciar Sistema.bat        # inicia o servidor (baixa o Node.js portátil na 1ª vez)
 ├── LEIA-ME.txt                # guia rápido para quem usa o sistema
 ├── app/
@@ -147,7 +147,7 @@ node ferramentas/imprimir-telas.mjs
 - [ ] Exportação dos dados em formatos abertos (CSV)
 - [ ] Interface e documentação traduzidas
 
-Ideias e sugestões são bem-vindas nas [issues](https://github.com/kevinhsdev/lar-oase/issues).
+Ideias e sugestões são bem-vindas nas [issues](https://github.com/kevinhsdev/morada/issues).
 
 ## Contribuindo
 

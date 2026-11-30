@@ -153,7 +153,7 @@ async function configGeral(c) {
           <div class="rodape-cartao acoes"><button type="button" class="btn primario" id="demoCarregar">${icone('estrela')}Carregar a demonstração</button></div>`}
       </section>
       <section class="cartao largo"><div class="cartao-topo"><h2>${icone('info')}Sobre</h2></div>
-        <dl class="dados">${ddRes('Sistema', `${NOME_APP} — gestão de lares de idosos`)}${ddResHtml('Código aberto', 'Licença MIT · <a href="https://github.com/kevinhsdev/lar-oase" target="_blank" rel="noopener">github.com/kevinhsdev/lar-oase</a>')}${ddRes('Versão', VERSAO)}${ddRes('Funciona sem internet', 'Sim: os dados ficam neste computador')}
+        <dl class="dados">${ddRes('Sistema', `${NOME_APP} — gestão de lares de idosos`)}${ddResHtml('Código aberto', 'Licença MIT · <a href="https://github.com/kevinhsdev/morada" target="_blank" rel="noopener">github.com/kevinhsdev/morada</a>')}${ddRes('Versão', VERSAO)}${ddRes('Funciona sem internet', 'Sim: os dados ficam neste computador')}
           ${ddResHtml('Atalhos', '<kbd class="tecla">/</kbd> buscar residente · <kbd class="tecla">?</kbd> ajuda')}</dl></section>
     </div>`;
   $('#cfgNome', c).value = cf.nome_organizacao || '';

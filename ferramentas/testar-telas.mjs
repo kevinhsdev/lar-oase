@@ -1,4 +1,4 @@
-// TESTE AUTOMÁTICO do OASE - Lar — a rede de proteção antes de cada entrega.
+// TESTE AUTOMÁTICO do Morada — a rede de proteção antes de cada entrega.
 // Uso (na pasta do projeto):  node ferramentas\testar-telas.mjs
 //
 // O que faz: sobe um servidor de teste com banco numa PASTA TEMPORÁRIA (porta 3998, nunca toca em dados/),
@@ -430,9 +430,20 @@ async function principal() {
   const bk = await api('POST', '/api/backups');
   conferir(bk.status === 201 && /^lar-.*\.db$/.test(bk.dados.arquivo || ''), 'faz cópia de segurança');
   conferir((await api('GET', '/api/admin/rede')).status === 200, 'lê a situação da rede');
-  conferir((await api('GET', '/api/eu')).dados.config.cnpj === '60.761.657/0001-01', 'CNPJ do lar já vem preenchido (sai no cabeçalho dos documentos)');
-  conferir((await api('PUT', '/api/admin/config', { cnpj: '60.761.657/0001-02' })).status === 400, 'CNPJ com dígito errado é recusado');
-  conferir((await api('PUT', '/api/admin/config', { cnpj: '60761657000101' })).status === 200 && (await api('GET', '/api/eu')).dados.config.cnpj === '60.761.657/0001-01', 'CNPJ só com números é aceito e formatado');
+  conferir((await api('GET', '/api/eu')).dados.config.cnpj === '', 'instalação nova começa sem CNPJ (cada instituição preenche o seu)');
+  // 11.222.333/0001-81 é um CNPJ de exemplo (dígitos certos, de ninguém)
+  conferir((await api('PUT', '/api/admin/config', { cnpj: '11.222.333/0001-82' })).status === 400, 'CNPJ com dígito errado é recusado');
+  conferir((await api('PUT', '/api/admin/config', { cnpj: '11222333000181' })).status === 200 && (await api('GET', '/api/eu')).dados.config.cnpj === '11.222.333/0001-81', 'CNPJ só com números é aceito e formatado');
+  conferir((await api('PUT', '/api/admin/config', { nome_organizacao: 'Lar de Teste', descricao_organizacao: 'Mantenedora Fictícia' })).status === 200
+    && (await api('GET', '/api/eu')).dados.config.descricao_organizacao === 'Mantenedora Fictícia', 'salva a linha de descrição da instituição');
+  // Logo da instituição: só PNG; aparece na configuração pública (só a data) e sai pela rota própria
+  const enviarLogo = (corpo) => fetch(BASE + '/api/admin/logo-instituicao', { method: 'PUT', headers: { 'X-APP': '1', Cookie: cookie }, body: corpo });
+  conferir((await enviarLogo(Buffer.from('isto não é uma imagem, só texto comprido o bastante para passar do tamanho mínimo exigido pelo servidor'))).status === 400, 'logo que não é PNG é recusada');
+  conferir((await enviarLogo(fs.readFileSync(path.join(RAIZ, 'app', 'public', 'icone-256.png')))).status === 200, 'aceita a logo da instituição em PNG');
+  const comLogo = (await api('GET', '/api/eu')).dados.config.logo_instituicao_em;
+  const logoBaixada = await fetch(BASE + '/api/logo-instituicao?v=1', { headers: { Cookie: cookie } });
+  conferir(!!comLogo && logoBaixada.status === 200 && logoBaixada.headers.get('content-type') === 'image/png', 'a logo da instituição volta pela rota própria');
+  conferir((await fetch(BASE + '/api/logo-instituicao')).status === 401, 'sem entrar no sistema, a logo não sai');
 
   // ───────────── 3. telas no Edge ─────────────
   console.log('\n3. Telas no navegador (Edge escondido)');

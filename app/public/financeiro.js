@@ -222,8 +222,11 @@ async function formLancamento(l, pre = {}) {
     </div>`, {
     rodape: `<button type="button" class="btn" data-fechar>Cancelar</button><button type="button" class="btn primario" id="lcSalvar">${icone('check')}${novo ? 'Lançar' : 'Salvar'}</button>`,
     onAbrir: (el) => {
+      // Lançamento antigo com categoria que saiu da lista (ex.: renomeada): ela entra como opção, senão a caixa
+      // cairia na primeira da lista e trocaria a categoria sem a pessoa perceber.
       const preencherCats = () => { const t = $('#lcTipoR', el).checked ? 'receita' : 'despesa'; const atual = $('#lcCat', el).value;
-        $('#lcCat', el).innerHTML = cats[t].map((x) => `<option>${esc(x)}</option>`).join(''); if (cats[t].includes(atual)) $('#lcCat', el).value = atual; };
+        const lista = v.categoria && v.tipo === t && !cats[t].includes(v.categoria) ? [...cats[t], v.categoria] : cats[t];
+        $('#lcCat', el).innerHTML = lista.map((x) => `<option>${esc(x)}</option>`).join(''); if (lista.includes(atual)) $('#lcCat', el).value = atual; };
       $(v.tipo === 'receita' ? '#lcTipoR' : '#lcTipoD', el).checked = true;
       preencherCats();
       $('#lcCat', el).value = v.categoria || cats[v.tipo][0];
@@ -330,7 +333,7 @@ TELAS.recibo = async (c, id) => {
     <a class="voltar nao-imprimir" href="#/lancamentos/${esc(l.vencimento.slice(0, 7))}">${icone('voltar')}Contas</a>
     <div class="acoes nao-imprimir" style="justify-content:flex-end;margin-bottom:14px"><button type="button" class="btn primario" id="rcImprimir">${icone('impressora')}Imprimir o recibo</button></div>
     <section class="cartao recibo">
-      <div class="cab-recibo"><div class="selo-recibo"><img src="logo-casa.svg" alt="" width="64"><div><b>${esc(org)}</b><br><small class="fraco">${esc(DESCRICAO_APP)}</small>${EU.config.cnpj ? `<br><small class="fraco">CNPJ ${esc(EU.config.cnpj)}</small>` : ''}</div></div>
+      <div class="cab-recibo"><div class="selo-recibo">${logoInstituicao()}<div><b>${esc(org)}</b>${EU.config.descricao_organizacao ? `<br><small class="fraco">${esc(EU.config.descricao_organizacao)}</small>` : ''}${EU.config.cnpj ? `<br><small class="fraco">CNPJ ${esc(EU.config.cnpj)}</small>` : ''}</div></div>
         <div style="text-align:right"><h2>RECIBO</h2><small class="fraco">Nº ${String(l.id).padStart(6, '0')}</small></div></div>
       <div style="display:flex;justify-content:flex-end;margin-bottom:18px"><span class="valor-grande">${esc(reais(valor))}</span></div>
       <p>Recebemos de <b>${esc(quem)}</b> a importância de <b>${esc(reais(valor))}</b> (${esc(porExtenso(valor))}), referente a <b>${esc(l.descricao)}</b>${l.forma ? `, paga em <b>${esc(l.forma.toLowerCase())}</b>` : ''}.</p>

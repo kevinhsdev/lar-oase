@@ -1,4 +1,4 @@
-OASE - Lar (sistema do lar de idosos da OASE) — como usar
+Morada (sistema de gestão para lares de idosos) — como usar
 ======================================
 
 ABRIR

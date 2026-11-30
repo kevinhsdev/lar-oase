@@ -1,6 +1,6 @@
 // Gera o ícone do atalho (app/public/icone.ico) e o icone-256.png a partir de app/public/icone.svg
-// (que sai de ferramentas/vetorizar-logo.mjs). Desenha o SVG num canvas do Edge escondido em vários tamanhos (16 a 256 px)
-// e junta tudo num .ico. O menu lateral usa o logo-casa.svg direto (não precisa mais de PNG).
+// (o desenho da logo do Morada). Desenha o SVG num canvas do Edge escondido em vários tamanhos (16 a 256 px)
+// e junta tudo num .ico. O menu lateral usa o SVG direto (no app.js).
 // Uso (na pasta do projeto):  node ferramentas/gerar-icone.mjs   (depois: ferramentas\criar-atalho.ps1)
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';

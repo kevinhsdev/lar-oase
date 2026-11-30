@@ -3,7 +3,7 @@
 'use strict';
 
 const CATEGORIAS = {
-  receita: ['Mensalidade', 'Doação', 'Contribuição da OASE / igreja', 'Convênio / prefeitura', 'Bazar e eventos', 'Outra receita'],
+  receita: ['Mensalidade', 'Doação', 'Contribuição da mantenedora / igreja', 'Convênio / prefeitura', 'Bazar e eventos', 'Outra receita'],
   despesa: ['Salários e encargos', 'Alimentação', 'Remédios e material de saúde', 'Higiene e limpeza', 'Água, luz, gás e telefone',
     'Manutenção e consertos', 'Serviços (médico, fisioterapia…)', 'Impostos e taxas', 'Outra despesa'],
 };

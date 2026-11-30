@@ -54,17 +54,31 @@ const docTexto = (t) => (t ? `<span class="doc-quebras">${esc(t)}</span>` : '');
 const docMarca = (txt) => `<span class="doc-marca">${esc(txt)}</span>`;
 
 // ───────────── o documento inteiro ─────────────
-// Cabeçalho timbrado: selo da OASE e nome do lar à esquerda; quando e por quem foi emitido à direita
-// A logo vai DENTRO do HTML (e não como <img>): o documento é montado no instante da impressão e uma imagem
-// que ainda estivesse carregando sairia em branco. Ela é buscada uma vez, quando o sistema abre.
-let logoDoc = '';
-fetch('logo-casa.svg').then((r) => (r.ok ? r.text() : '')).then((t) => { logoDoc = t.replace(/<\?xml[^>]*>|<title>.*?<\/title>/g, ''); }).catch(() => {});
+// Cabeçalho timbrado: logo e nome da instituição à esquerda; quando e por quem foi emitido à direita.
+// A logo da instituição vai DENTRO do HTML (como data:, e não como endereço): o documento é montado no instante
+// da impressão e uma imagem que ainda estivesse carregando sairia em branco. Por isso ela é baixada antes, quando
+// o sistema abre ou quando a logo é trocada (o app.js e as Configurações chamam logoParaDoc()).
+// Sem logo enviada, vai a do Morada, que já é desenho (SVG) e não precisa carregar nada.
+let logoDoc = { v: null, html: '', baixando: null };
+function logoParaDoc() {
+  const v = EU && EU.config && EU.config.logo_instituicao_em;
+  if (!v) return MARCA_LOGO;
+  if (logoDoc.v === v) return logoDoc.html;
+  const endereco = `/api/logo-instituicao?v=${encodeURIComponent(v)}`;
+  if (logoDoc.baixando !== v) {
+    logoDoc.baixando = v;
+    fetch(endereco).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => new Promise((ok) => {
+      const leitor = new FileReader(); leitor.onload = () => ok(leitor.result); leitor.readAsDataURL(b);
+    })).then((dados) => { logoDoc = { v, html: `<img src="${dados}" alt="">`, baixando: null }; }).catch(() => { logoDoc.baixando = null; });
+  }
+  return `<img src="${endereco}" alt="">`;
+}
 function docTimbre() {
   const cfg = (EU && EU.config) || {};
   const org = cfg.nome_organizacao || SUBTITULO_APP;
   return `<header class="doc-cab">
-      <div class="doc-timbre"><span class="doc-logo">${logoDoc || '<img src="logo-casa.svg" alt="">'}</span>
-        <div><b>${esc(org)}</b><small>${esc(DESCRICAO_APP)}</small>${cfg.cnpj ? `<small class="doc-cnpj">CNPJ ${esc(cfg.cnpj)}</small>` : ''}</div></div>
+      <div class="doc-timbre"><span class="doc-logo">${logoParaDoc()}</span>
+        <div><b>${esc(org)}</b>${cfg.descricao_organizacao ? `<small>${esc(cfg.descricao_organizacao)}</small>` : ''}${cfg.cnpj ? `<small class="doc-cnpj">CNPJ ${esc(cfg.cnpj)}</small>` : ''}</div></div>
       <div class="doc-emissao"><small>Emitido em</small><b>${esc(dataHoraBR(new Date().toISOString()))}</b>${EU ? `<small>por ${esc(EU.nome)}</small>` : ''}</div>
     </header>`;
 }

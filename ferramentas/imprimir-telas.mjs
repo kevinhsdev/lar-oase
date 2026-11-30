@@ -1,4 +1,4 @@
-// IMPRESSÃO DE TESTE do OASE - Lar — gera um PDF (A4) de cada tela que tem botão "Imprimir", do jeito que sai na impressora.
+// IMPRESSÃO DE TESTE do Morada — gera um PDF (A4) de cada tela que tem botão "Imprimir", do jeito que sai na impressora.
 // Uso (na pasta do projeto):  node ferramentas\imprimir-telas.mjs  [parte-do-nome]   (ex.: "ficha" gera só os que têm "ficha" no nome)
 //
 // Igual ao testar-telas: servidor de teste numa PASTA TEMPORÁRIA (porta 3997), só com a demonstração fictícia, e Edge escondido.

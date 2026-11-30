@@ -85,7 +85,7 @@ const MODULOS_DEMO = [
   ['Financeiro', 'lancamentos', gerarDemoFinanceiro],
 ];
 
-// Financeiro fictício: 6 meses de mensalidades, doações, contribuição da OASE e despesas típicas de um lar (valores inventados).
+// Financeiro fictício: 6 meses de mensalidades, doações, contribuição da mantenedora e despesas típicas de um lar (valores inventados).
 // No mês atual: parte paga, parte em aberto e algumas atrasadas.
 function gerarDemoFinanceiro(db, transacao) {
   const rs = db.prepare("SELECT id, nome FROM residentes WHERE demo = 1 AND situacao IN ('no_lar','hospitalizado') ORDER BY id").all();
@@ -108,7 +108,7 @@ function gerarDemoFinanceiro(db, transacao) {
       const m = mesDe(n);
       const nomeMes = `${nomes[Number(m.slice(5)) - 1]}/${m.slice(0, 4)}`;
       for (const r of ms) lanca('receita', 'Mensalidade', `Mensalidade de ${nomeMes} — ${r.nome}`, r.mensalidade, `${m}-${String(r.dia_vencimento).padStart(2, '0')}`, null, r.id, m, r.id % 4 === 0 ? 'Benefício (INSS)' : 'Pix');
-      lanca('receita', 'Contribuição da OASE / igreja', `Contribuição mensal da OASE — ${nomeMes}`, 8000, `${m}-05`, 'OASE (fictícia)', null, null, 'Transferência');
+      lanca('receita', 'Contribuição da mantenedora / igreja', `Contribuição mensal da mantenedora — ${nomeMes}`, 8000, `${m}-05`, 'Mantenedora (fictícia)', null, null, 'Transferência');
       lanca('receita', 'Doação', `Doações da comunidade — ${nomeMes}`, 1500 + Math.abs(varia(n + 7, 2500)), `${m}-15`, 'Comunidade (fictícia)', null, null, 'Pix');
       lanca('despesa', 'Salários e encargos', `Folha de pagamento — ${nomeMes}`, 41800, `${m}-05`, 'Equipe', null, null, 'Transferência');
       lanca('despesa', 'Alimentação', `Mercado e hortifrúti — ${nomeMes}`, 9200 + varia(n + 1, 900), `${m}-12`, 'Mercado (fictício)', null, null, 'Boleto');

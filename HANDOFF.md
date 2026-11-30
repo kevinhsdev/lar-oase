@@ -1,4 +1,4 @@
-# HANDOFF — OASE - Lar (sistema do lar de idosos da OASE)
+# HANDOFF — Morada (sistema de gestão para lares de idosos; nasceu como "OASE - Lar")
 
 > Documento de passagem para continuar o projeto em outro computador ou em outro chat. Leia inteiro antes de mexer.
 
@@ -18,14 +18,21 @@
   **começar um app novo do zero** em vez de restaurar da Lixeira. O código atual foi **todo reescrito** em 30/09; da
   Secretaria IEL (`..\secretaria-iel`) vieram só as peças de "motor": `lib/backup.js`, `lib/atualizacao.js`, `rotas/backup.js`,
   `rotas/atualizacao.js`, `public/qr.js`, as fontes e `ferramentas/instalar-node.ps1` (renomeados para o LAR).
-- Nome: **OASE - Lar** (`NOME_APP` "OASE", `SUBTITULO_APP` "Lar" — pedido do Kevin em 30/09; antes era "LAR — Lar OASE"). Fica em `app/public/app.js` → `NOME_APP`/`SUBTITULO_APP`/`DESCRICAO_APP`, no `<title>`
-  do `app/public/index.html` e no `title` do `Iniciar Sistema.bat`. **Logo (0.18.2 — logo nova, enviada pelo Kevin em 06/10/2026):**
-  casa laranja (#ff7900) com árvore verde (#28a809) e o casal na mão, arquivo original `Logo em alta.png` (pasta do projeto).
-  Vetorizada por `node ferramentas\vetorizar-logo.mjs "Logo em alta.png"`, que gera: `public/logo-oase.svg` (completa, com o nome),
-  `public/logo-casa.svg` (só o desenho) e `public/icone.svg` (desenho num azulejo branco). Depois, `node ferramentas\gerar-icone.mjs`
-  gera `icone.ico`/`icone-256.png` (atalho) e `ferramentas\criar-atalho.ps1` refaz o atalho.
-  Onde aparece: **menu lateral** só o desenho (`MARCA_LOGO` em app.js) com o nome "OASE" em texto embaixo (pedido do Kevin), tela de
-  entrada, recibo, cabeçalho de todos os documentos impressos, aba do navegador e atalho. (A logo antiga — torre vinho — foi retirada.)
+- **Nome: Morada** (0.19.0, 30/11/2026 — o projeto virou código aberto e o Kevin trocou o nome, porque "OASE" é o nome da
+  instituição). Antes foi "OASE - Lar" (30/09 a 30/11/2026) e "LAR — Lar OASE". Fica em `app/public/app.js` → `NOME_APP`/`SUBTITULO_APP`,
+  no `<title>` do `app/public/index.html`, no `title` do `Iniciar Sistema.bat` e no `ferramentascriar-atalho.ps1`.
+  **Logo do Morada (escolhida pelo Kevin entre 11 propostas, a "J — arcos"):** três portas em arco, uma dentro da outra
+  (acolhimento), verde-sálvia `--marca` e terracota `--acento`. Está em três lugares, sempre o mesmo desenho:
+  `MARCA_LOGO` no app.js (SVG com as cores do :root, clareia no modo escuro: menu, tela de entrada e documentos sem logo da
+  instituição), `public/logo.svg` (README) e `public/icone.svg` (aba do navegador). Mudou o desenho? `node ferramentasgerar-icone.mjs`
+  refaz o `icone.ico`/`icone-256.png` e `ferramentascriar-atalho.ps1` refaz o atalho.
+  **Nome, linha de descrição, CNPJ e logo DA INSTITUIÇÃO não ficam no código:** Configurações › Geral (`nome_organizacao`,
+  `descricao_organizacao`, `cnpj` na tabela `config`; a logo na tabela `imagens`, chave 'logo', PNG de até 480 px). Saem no
+  cabeçalho dos documentos (`logoParaDoc()` em impressao.js, que baixa a logo antes como data: para não imprimir em branco) e no recibo
+  (`logoInstituicao()` em app.js). Instalação nova começa com tudo em branco; quem já usava manteve nome e CNPJ (INSERT OR IGNORE).
+  **A logo da OASE saiu do repositório** (0.19.0): os arquivos (`Logo em alta.png`, `logo-oase.svg`, `logo-casa.svg`,
+  `vetorizar-logo.mjs`) estão na pasta `marca-oase/` do PC do Kevin, ignorada pelo Git. No Lar OASE: Configurações › Geral ›
+  Enviar a logo (`Logo em alta.png`) e, na linha de descrição, "Ordem Auxiliadora de Senhoras Evangélicas".
   Nome oficial: Ordem Auxiliadora **de** Senhoras Evangélicas.
 - **Sobre a OASE** (texto que o Kevin trouxe, 30/09): é um setor de trabalho da **IECLB** (Igreja Evangélica de Confissão Luterana no
   Brasil) — mulheres que participam da comunidade em "comunhão, testemunho e serviço". Desde o começo (Rio Claro/SP, 1899; nome OASE
@@ -220,14 +227,13 @@
 ```
 novo-sistema/
 ├─ Iniciar Sistema.bat        → baixa o Node (1ª vez) e sobe o servidor em http://localhost:3001 (reinicia sozinho com código 90). Só ASCII, CRLF.
-├─ CLAUDE.md / HANDOFF.md / README.md / LEIA-ME.txt / PROMPT-PRIMEIRO-CHAT.md
+├─ CLAUDE.md / HANDOFF.md / README.md / README.pt-BR.md / LEIA-ME.txt / CONTRIBUTING.md / SECURITY.md / LICENSE (MIT)
 ├─ .gitignore                 → protege dados/, *.db, backups, planilhas, fotos e ferramentas/prints
-├─ .claude/skills, .agents/   → skills do Claude (apple-design, emil-design-eng…)
+├─ .claude/, .agents/, marca-oase/ → só no PC do Kevin (fora do Git): skills do Claude e a logo da OASE
 ├─ ferramentas/
 │  ├─ instalar-node.ps1       → baixa o Node LTS portátil para node/ (UTF-8 com BOM)
-│  ├─ vetorizar-logo.mjs      → transforma "Logo em alta.png" em SVG (logo-oase.svg, logo-casa.svg, icone.svg)
 │  ├─ gerar-icone.mjs         → gera app/public/icone.ico (16 a 256 px) a partir do icone.svg, pelo Edge escondido
-│  ├─ criar-atalho.ps1        → cria o atalho "LAR" na área de trabalho (só ASCII: o PowerShell 5.1 lê .ps1 sem BOM como ANSI)
+│  ├─ criar-atalho.ps1        → cria o atalho "Morada" na área de trabalho (só ASCII: o PowerShell 5.1 lê .ps1 sem BOM como ANSI)
 │  ├─ testar-telas.mjs        → TESTE: conferências + API + todas as telas no Edge escondido (computador, celular, escuro)
 │  ├─ imprimir-telas.mjs      → gera um PDF A4 de cada documento impresso (ferramentas\prints\pdf) para conferir o visual
 │  ├─ video/                  → VÍDEO de apresentação 4K (ver "Vídeo de apresentação" abaixo)
@@ -362,7 +368,7 @@ escondido). Usa banco temporário e porta 3998, testa as regras da API (senha, C
 edição, demonstração, cópia), abre todas as telas (computador, celular 390 px e modo escuro), faz as interações principais
 (cadastrar, familiar, situação, ajuda, busca, bloqueio) e tira fotos em `ferramentas\prints`. **0.18.2: 289 ok, 0 falhas.**
 
-**GitHub:** repositório **privado** `https://github.com/kevinhsdev/lar-oase` (criado em 30/09/2026, ramo `main`, primeiro envio = 0.6.0).
+**GitHub:** repositório **público** `https://github.com/kevinhsdev/morada` (criado em 30/09/2026 como `lar-oase`, privado; virou público com licença MIT e foi renomeado para `morada` em 30/11/2026 — o endereço antigo redireciona). Ramo `main`, primeiro envio = 0.6.0.
 O botão Configurações › Atualizações busca as versões novas dele. Para mandar uma entrega nova (só quando o Kevin pedir):
 `git status` (**conferir**: não pode aparecer `dados/`, `.db`, planilhas, fotos), `git add -A`, `git commit` (mensagem em português) e `git push`.
 O `.gitattributes` garante CRLF no `.bat`/`.ps1`. Não há GitHub CLI (`gh`) no PC do Kevin: o repositório foi criado pela API do
@@ -423,3 +429,4 @@ por http://127.0.0.1 (o WebCodecs só existe em página "segura"); comentário `
 | 0.18.0 | 06/10/2026 | **Impressão formal**: todo botão Imprimir (e o Ctrl+P) gera um documento A4 próprio — cabeçalho timbrado, tabelas, rodapé com página X de Y, assinaturas; folha de remédios e ronda para preencher à mão; escala em paisagem; recibo em 2 vias. Ferramenta `imprimir-telas.mjs` (PDFs para conferir). Teste: **286 ok**. |
 | 0.18.1 | 06/10/2026 | **Logo nova da OASE** (casa laranja com árvore e casal) vetorizada em SVG (`app/public/logo-oase.svg` completa e `logo-casa.svg` só o desenho) pela ferramenta `ferramentas/vetorizar-logo.mjs` a partir de `Logo em alta.png`. Cabeçalho de todos os documentos: logo + nome + OASE + **CNPJ 60.761.657/0001-01** (editável em Configurações › Geral, validado).  Teste: **289 ok**. |
 | 0.18.2 | 06/10/2026 | **Logo nova em todo o sistema**: menu lateral (só o desenho, com "OASE" em texto embaixo), tela de entrada, recibo, documentos, aba do navegador e ícone do atalho. Saíram `logo.png`/`logo-escuro.png` e a cor vinho `--oase`. Teste: **289 ok**. |
+| 0.19.0 | 30/11/2026 | **Código aberto: o sistema vira "Morada"**. Nome e logo novos (arcos) em todo o sistema; a logo da OASE saiu do repositório. **Logo da instituição configurável** (Configurações › Geral › Logo da instituição, PNG/JPG diminuído para 480 px, rota `/api/logo-instituicao`) e **linha de descrição** opcional embaixo do nome nos documentos. Instalação nova começa sem nome/CNPJ. Categoria "Contribuição da OASE / igreja" virou "da mantenedora / igreja" (lançamento antigo com categoria fora da lista agora mantém a categoria ao editar). README, CONTRIBUTING, SECURITY e LICENSE (MIT). |

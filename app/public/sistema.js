@@ -89,7 +89,35 @@ async function salvarConfig(corpo, btn, msg = 'Configuração salva.') {
   await botaoOcupado(btn, async () => {
     await api('PUT', '/api/admin/config', corpo);
     EU = await api('GET', '/api/eu');
+    logoParaDoc();
     toast(msg);
+  });
+}
+
+// Logo da instituição: diminui para no máximo 480 px (sem cortar) e salva em PNG, que mantém o fundo transparente.
+// Lê como data: porque a regra de segurança da página só aceita imagem assim.
+function prepararLogo(arquivo) {
+  return new Promise((ok, erro) => {
+    if (!['image/png', 'image/jpeg'].includes(arquivo.type)) { erro(new Error('Escolha uma imagem PNG ou JPG.')); return; }
+    if (arquivo.size > 20 * 1024 * 1024) { erro(new Error('Essa imagem é grande demais (mais de 20 MB).')); return; }
+    const leitor = new FileReader();
+    leitor.onerror = () => erro(new Error('Não consegui ler esse arquivo.'));
+    leitor.onload = () => {
+      const img = new Image();
+      img.onerror = () => erro(new Error('O navegador não consegue abrir essa imagem. Use PNG ou JPG.'));
+      img.onload = () => {
+        const escala = Math.min(1, 480 / Math.max(img.naturalWidth, img.naturalHeight));
+        const tela = document.createElement('canvas');
+        tela.width = Math.max(1, Math.round(img.naturalWidth * escala));
+        tela.height = Math.max(1, Math.round(img.naturalHeight * escala));
+        const g = tela.getContext('2d');
+        g.imageSmoothingQuality = 'high';
+        g.drawImage(img, 0, 0, tela.width, tela.height);
+        tela.toBlob((b) => (b ? ok(b) : erro(new Error('Não consegui preparar a logo.'))), 'image/png');
+      };
+      img.src = leitor.result;
+    };
+    leitor.readAsDataURL(arquivo);
   });
 }
 
@@ -100,8 +128,17 @@ async function configGeral(c) {
     <div class="config-grade">
       <section class="cartao"><div class="cartao-topo"><h2>${icone('pessoaCasa')}Organização</h2></div>
         <label class="campo"><span>Nome que aparece no sistema e nas impressões</span><input id="cfgNome" maxlength="80"></label>
+        <label class="campo" style="margin-top:12px"><span>Linha embaixo do nome nos documentos (opcional)</span><input id="cfgDescricao" maxlength="120" placeholder="Ex.: o nome da mantenedora">
+          <span class="dica">Sai em letra pequena, logo abaixo do nome, no cabeçalho dos documentos e no recibo.</span></label>
         <label class="campo" style="margin-top:12px"><span>CNPJ (sai no cabeçalho de todos os documentos impressos)</span><input id="cfgCnpj" maxlength="18" inputmode="numeric" placeholder="00.000.000/0000-00"></label>
         <div class="rodape-cartao acoes"><button type="button" class="btn primario" id="cfgNomeSalvar">Salvar</button></div></section>
+      <section class="cartao"><div class="cartao-topo"><h2>${icone('camera')}Logo da instituição</h2></div>
+        <div class="logo-config"><span class="logo-previa" id="logoPrevia">${logoInstituicao()}</span>
+          <p class="dica">${cf.logo_instituicao_em ? 'Esta é a logo que sai nos documentos impressos e no recibo.'
+            : 'Sem logo enviada, os documentos saem com a logo do Morada. Envie a da sua instituição (PNG ou JPG; PNG com fundo transparente fica melhor).'}</p></div>
+        <input type="file" id="logoArquivo" accept="image/png,image/jpeg" hidden>
+        <div class="rodape-cartao acoes">${cf.logo_instituicao_em ? `<button type="button" class="btn" id="logoRemover">${icone('lixo')}Remover</button>` : ''}
+          <button type="button" class="btn primario" id="logoEscolher">${cf.logo_instituicao_em ? 'Trocar a logo' : 'Enviar a logo'}</button></div></section>
       <section class="cartao"><div class="cartao-topo"><h2>${icone('cadeado')}Bloqueio de tela</h2></div>
         <label class="campo"><span>Bloquear depois de quantos minutos sem uso</span><input id="cfgBloqueio" type="number" min="0" max="240" inputmode="numeric">
           <span class="dica">Protege os dados quando alguém sai de perto do computador. Use 0 para nunca bloquear sozinho.</span></label>
@@ -116,13 +153,36 @@ async function configGeral(c) {
           <div class="rodape-cartao acoes"><button type="button" class="btn primario" id="demoCarregar">${icone('estrela')}Carregar a demonstração</button></div>`}
       </section>
       <section class="cartao largo"><div class="cartao-topo"><h2>${icone('info')}Sobre</h2></div>
-        <dl class="dados">${ddRes('Sistema', `${NOME_APP} — ${SUBTITULO_APP}`)}${ddRes('Versão', VERSAO)}${ddRes('Funciona sem internet', 'Sim: os dados ficam neste computador')}
+        <dl class="dados">${ddRes('Sistema', `${NOME_APP} — gestão de lares de idosos`)}${ddResHtml('Código aberto', 'Licença MIT · <a href="https://github.com/kevinhsdev/morada" target="_blank" rel="noopener">github.com/kevinhsdev/morada</a>')}${ddRes('Versão', VERSAO)}${ddRes('Funciona sem internet', 'Sim: os dados ficam neste computador')}
           ${ddResHtml('Atalhos', '<kbd class="tecla">/</kbd> buscar residente · <kbd class="tecla">?</kbd> ajuda')}</dl></section>
     </div>`;
   $('#cfgNome', c).value = cf.nome_organizacao || '';
   $('#cfgBloqueio', c).value = cf.bloqueio_minutos || '0';
   $('#cfgCnpj', c).value = cf.cnpj || '';
-  $('#cfgNomeSalvar', c).onclick = (e) => salvarConfig({ nome_organizacao: $('#cfgNome', c).value, cnpj: $('#cfgCnpj', c).value }, e.currentTarget, 'Dados da organização salvos.');
+  $('#cfgDescricao', c).value = cf.descricao_organizacao || '';
+  $('#cfgNomeSalvar', c).onclick = (e) => salvarConfig({ nome_organizacao: $('#cfgNome', c).value, descricao_organizacao: $('#cfgDescricao', c).value, cnpj: $('#cfgCnpj', c).value }, e.currentTarget, 'Dados da organização salvos.');
+  const logoArquivo = $('#logoArquivo', c);
+  $('#logoEscolher', c).onclick = () => logoArquivo.click();
+  logoArquivo.onchange = () => {
+    const arq = logoArquivo.files[0];
+    logoArquivo.value = ''; // deixa escolher o mesmo arquivo de novo, se der erro
+    if (!arq) return;
+    botaoOcupado($('#logoEscolher', c), async () => {
+      await api('PUT', '/api/admin/logo-instituicao', undefined, await prepararLogo(arq));
+      EU = await api('GET', '/api/eu'); logoParaDoc();
+      toast('Logo da instituição salva.');
+      configGeral(c);
+    });
+  };
+  if ($('#logoRemover', c)) $('#logoRemover', c).onclick = async (e) => {
+    if (!(await confirmar('Tirar a logo da instituição? Os documentos voltam a sair com a logo do Morada.', 'Remover', { perigo: true, titulo: 'Remover a logo?' }))) return;
+    botaoOcupado(e.currentTarget, async () => {
+      await api('DELETE', '/api/admin/logo-instituicao');
+      EU = await api('GET', '/api/eu');
+      toast('Logo removida.');
+      configGeral(c);
+    });
+  };
   $('#cfgBloqueioSalvar', c).onclick = (e) => salvarConfig({ bloqueio_minutos: $('#cfgBloqueio', c).value }, e.currentTarget, 'Tempo de bloqueio salvo.');
   if ($('#demoCarregar', c)) $('#demoCarregar', c).onclick = (e) => botaoOcupado(e.currentTarget, async () => {
     const r = await api('POST', '/api/admin/demo');

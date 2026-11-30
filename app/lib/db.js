@@ -201,6 +201,11 @@ db.exec(`CREATE TABLE IF NOT EXISTS fotos (
   residente_id INTEGER PRIMARY KEY REFERENCES residentes(id) ON DELETE CASCADE,
   imagem BLOB NOT NULL, atualizado_em TEXT NOT NULL, atualizado_por TEXT
 );`);
+// 0.19.0: logo da instituição (Configurações › Geral), para o cabeçalho dos documentos e do recibo. Pelo mesmo motivo
+// da foto, fica dentro do banco: entra no backup. Uma linha só (chave 'logo'), em PNG já diminuído pela tela.
+db.exec(`CREATE TABLE IF NOT EXISTS imagens (
+  chave TEXT PRIMARY KEY, imagem BLOB NOT NULL, atualizado_em TEXT NOT NULL, atualizado_por TEXT
+);`);
 
 function hashSenha(senha) {
   const sal = crypto.randomBytes(16).toString('hex');
@@ -216,8 +221,10 @@ function conferirSenha(senha, guardado) {
 const SENHA_INICIAL = 'trocar123';
 
 const cfgPadrao = {
-  nome_organizacao: 'Lar OASE',
-  cnpj: '60.761.657/0001-01',       // aparece no cabeçalho de todos os documentos impressos (06/10/2026, informado pelo Kevin)
+  // Só valem para instalação nova (INSERT OR IGNORE): quem já usa continua com o nome e o CNPJ que salvou.
+  nome_organizacao: '',             // vazio = a tela mostra "Lar de idosos" até a administração preencher
+  descricao_organizacao: '',        // linha opcional embaixo do nome nos documentos (ex.: a mantenedora)
+  cnpj: '',                         // aparece no cabeçalho de todos os documentos impressos
   bloqueio_minutos: '15',           // bloqueia a tela após este tempo parado (0 = não bloquear)
   rede_liberada: '0',               // 1 = celulares e outros PCs da rede podem entrar (vale depois de reiniciar)
   backup_pasta: '',                 // vazio = <dados>\backups. Aponte para um pen drive ou o OneDrive.
@@ -245,6 +252,8 @@ function cfg() {
 function cfgPublica() {
   const c = cfg();
   for (const k of CHAVES_SECRETAS) { c[k + '_definida'] = !!c[k]; delete c[k]; }
+  // A logo em si vem por rota própria; aqui só a data, que também serve de ?v= para o navegador guardar a imagem
+  c.logo_instituicao_em = db.prepare("SELECT atualizado_em FROM imagens WHERE chave = 'logo'").get()?.atualizado_em || null;
   return c;
 }
 function gravarCfg(chave, valor) {

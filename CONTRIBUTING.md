@@ -1,4 +1,4 @@
-# Contributing to OASE · Lar
+# Contributing to Morada
 
 Thanks for your interest! Fixes, accessibility improvements, translations, new modules and reviews of the care rules are all welcome.
 

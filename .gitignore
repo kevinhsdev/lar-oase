@@ -29,3 +29,10 @@ antes-da-restauracao-*
 Thumbs.db
 desktop.ini
 ~$*
+
+# Arquivos internos e de ferramentas de IA (ficam só no computador, fora do repositório público)
+.agents/
+.claude/
+skills-lock.json
+PERGUNTAS-PARA-A-CHEFE.md
+PROMPT-PRIMEIRO-CHAT.md

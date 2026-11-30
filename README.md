@@ -2,15 +2,15 @@
 
 **🌐 English** · [Português (BR)](README.pt-BR.md)
 
-<img src="app/public/logo-oase.svg" alt="OASE - Lar" width="220">
+<img src="app/public/logo.svg" alt="Morada" width="120">
 
-# OASE · Lar
+# Morada
 
 **A management system for long-term care homes for the elderly (LTCFs).**<br>
 Runs on the home's own computer, works offline, has no subscription fee and depends on no external service.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.18.2-blue)
+![Version](https://img.shields.io/badge/version-0.19.0-blue)
 ![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-node%3Asqlite-003B57?logo=sqlite&logoColor=white)
 ![npm dependencies](https://img.shields.io/badge/npm%20dependencies-0-brightgreen)
@@ -24,7 +24,7 @@ Runs on the home's own computer, works offline, has no subscription fee and depe
 
 ## About
 
-**OASE · Lar** started from a real request: Lar OASE, a care home for the elderly run by the Ordem Auxiliadora de Senhoras Evangélicas (a Brazilian charitable women's association), kept all its records by hand, with no logs. Commercial systems in this field are paid, cloud-based and need a stable internet connection, which is not always available to charitable institutions.
+**Morada** started from a real request: a charitable care home for the elderly in Brazil kept all its records by hand, with no logs. Commercial systems in this field are paid, cloud-based and need a stable internet connection, which is not always available to charitable institutions.
 
 The idea here is the opposite: **a complete system that is simple to install and maintain**, fits on an ordinary computer, keeps everything in a single database file, and can be copied, audited and adapted by any similar institution.
 
@@ -55,7 +55,7 @@ The idea here is the opposite: **a complete system that is simple to install and
 | **Stock and assets** | Stock in, out and counts, with warnings for items running low or expired. Medication administration deducts from stock and estimates "N days left". Asset inventory with maintenance history. |
 | **Staff** | Professional records (medical council numbers, etc.) and monthly shift roster (12x36, 6x1, 5x2), with alerts for uncovered shifts. |
 | **Finance** | Accounts payable and receivable, monthly fees, results by category and a two-copy receipt with the amount in words. Restricted to administrators. |
-| **Settings** | Users and roles, automatic encrypted backups (AES-256-GCM), access QR code, one-button updates and the audit trail. |
+| **Settings** | Institution name, logo and CNPJ for printed documents, users and roles, automatic encrypted backups (AES-256-GCM), access QR code, one-button updates and the audit trail. |
 
 > The clinical rules (normal ranges for vital signs, vaccine intervals, assessment questions, care plan template) are **provisional** and must be validated by each institution's technical lead before use. This software is **not a medical device** and does not replace professional verification.
 
@@ -164,7 +164,7 @@ Contributions are welcome: fixes, accessibility improvements, translations, new 
 
 Released under the **MIT** license. See [`LICENSE`](LICENSE).
 
-The OASE name, brand and logo belong to the institution and are included here only as part of the reference deployment. When reusing the code at another institution, replace them with your own.
+Each institution sets its own name, logo and CNPJ under **Configurações › Geral** (Settings › General). They are stored in the local database, never in the code.
 
 ## Author
 

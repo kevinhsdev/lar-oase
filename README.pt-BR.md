@@ -2,15 +2,15 @@
 
 [English](README.md) · **🌐 Português (BR)**
 
-<img src="app/public/logo-oase.svg" alt="OASE - Lar" width="220">
+<img src="app/public/logo.svg" alt="Morada" width="120">
 
-# OASE · Lar
+# Morada
 
 **Sistema de gestão para instituições de longa permanência para idosos (ILPIs).**<br>
 Roda no próprio computador do lar, funciona sem internet, não tem mensalidade e não depende de nenhum serviço externo.
 
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg)](LICENSE)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-0.18.2-blue)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-0.19.0-blue)
 ![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-node%3Asqlite-003B57?logo=sqlite&logoColor=white)
 ![Dependências](https://img.shields.io/badge/depend%C3%AAncias%20npm-0-brightgreen)
@@ -22,7 +22,7 @@ Roda no próprio computador do lar, funciona sem internet, não tem mensalidade 
 
 ## Sobre o projeto
 
-O **OASE · Lar** nasceu de um pedido real: o Lar OASE (lar de idosos mantido pela Ordem Auxiliadora de Senhoras Evangélicas) fazia todo o controle à mão, sem registro. Os sistemas comerciais do setor são pagos, ficam na nuvem e exigem internet estável, o que nem sempre é realidade em instituições filantrópicas.
+O **Morada** nasceu de um pedido real: um lar de idosos filantrópico no Brasil fazia todo o controle à mão, sem registro. Os sistemas comerciais do setor são pagos, ficam na nuvem e exigem internet estável, o que nem sempre é realidade em instituições filantrópicas.
 
 A proposta aqui é o oposto: **um sistema completo, simples de instalar e de manter**, que cabe num computador comum, guarda tudo num único arquivo de banco de dados e pode ser copiado, auditado e adaptado por qualquer instituição parecida.
 
@@ -53,7 +53,7 @@ A proposta aqui é o oposto: **um sistema completo, simples de instalar e de man
 | **Estoque e Patrimônio** | Entradas, saídas e contagem, com aviso de item acabando ou vencido. A administração de remédios dá baixa no estoque e calcula "dá para N dias". Inventário de bens com histórico de manutenção. |
 | **Equipe** | Cadastro de profissionais (CRM, COREN etc.) e escala mensal (12x36, 6x1, 5x2), com alerta de plantão sem cobertura. |
 | **Financeiro** | Contas a pagar e a receber, mensalidades, resultado por categoria e recibo em duas vias com valor por extenso. Acesso restrito à administração. |
-| **Configurações** | Usuários e perfis, backup automático cifrado (AES-256-GCM), QR Code de acesso, atualização por botão e trilha de auditoria. |
+| **Configurações** | Nome, logo e CNPJ da instituição para os documentos impressos, usuários e perfis, backup automático cifrado (AES-256-GCM), QR Code de acesso, atualização por botão e trilha de auditoria. |
 
 > As regras clínicas (faixas de normalidade dos sinais vitais, prazos de vacina, perguntas das escalas, modelo do PIA) são **provisórias** e precisam ser validadas pela responsável técnica de cada instituição antes do uso. Este software **não é um dispositivo médico** e não substitui a conferência profissional.
 
@@ -162,7 +162,7 @@ Contribuições são bem-vindas: correções, melhorias de acessibilidade, tradu
 
 Distribuído sob a licença **MIT**. Veja [`LICENSE`](LICENSE).
 
-O nome, a marca e a logo da OASE pertencem à instituição e estão incluídos aqui apenas como parte da implantação de referência. Ao reutilizar o código em outra instituição, troque-os pelos seus.
+Cada instituição coloca o próprio nome, logo e CNPJ em **Configurações › Geral**. Eles ficam no banco de dados local, nunca no código.
 
 ## Autor
 

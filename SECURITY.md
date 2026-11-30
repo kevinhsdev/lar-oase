@@ -1,6 +1,6 @@
 # Security policy
 
-OASE · Lar stores health data about elderly residents, so security reports are taken seriously.
+Morada stores health data about elderly residents, so security reports are taken seriously.
 
 ## Reporting a vulnerability
 
